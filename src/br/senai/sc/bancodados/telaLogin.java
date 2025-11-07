@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JOptionPane;
+import javax.swing.*;
 
 /**
  *
@@ -36,7 +36,8 @@ public class telaLogin extends javax.swing.JFrame {
         usuarioField = new javax.swing.JTextField();
         senhaTextField = new javax.swing.JPasswordField();
         entrarButton = new javax.swing.JButton();
-        sqlLabel = new javax.swing.JLabel();
+        sqlField = new javax.swing.JTextField();
+        sqlField.setEditable(false);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("LOGIN");
@@ -76,7 +77,7 @@ public class telaLogin extends javax.swing.JFrame {
                                 .addContainerGap(329, Short.MAX_VALUE))
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addContainerGap()
-                                .addComponent(sqlLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(sqlField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -93,7 +94,7 @@ public class telaLogin extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(entrarButton)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
-                                .addComponent(sqlLabel)
+                                .addComponent(sqlField)
                                 .addContainerGap())
         );
 
@@ -107,7 +108,7 @@ public class telaLogin extends javax.swing.JFrame {
 
     private void entrarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarButtonActionPerformed
         String sql = "select name from Usuario where user = '" + usuarioField.getText().trim() + "' and password = '" + new String(senhaTextField.getPassword()) + "'";
-        sqlLabel.setText(sql);
+        sqlField.setText(sql);
         try {
             Connection conn = ConexaoSingleton.getConexao();
             ResultSet rs = conn.createStatement().executeQuery(sql);
@@ -211,7 +212,7 @@ public class telaLogin extends javax.swing.JFrame {
             System.exit(-1);
         }
         /*
-                    senha:  a' or 1=1;  --
+                    senha:  a' or 1 = 1;  CREATE USER  if not exists "t3" IDENTIFIED BY "t3";  --
          */
 
         /* Create and display the form */
@@ -228,7 +229,7 @@ public class telaLogin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPasswordField senhaTextField;
-    private javax.swing.JLabel sqlLabel;
+    private JTextField sqlField;
     private javax.swing.JTextField usuarioField;
     // End of variables declaration//GEN-END:variables
 }
